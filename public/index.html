@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn course material into summaries and practice quizzes with Campus Learning AI.">
+  <title>Study Studio · Campus Learning AI</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/workspace-store.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/dashboard.js" defer></script>
+  <script src="/exam.js" defer></script>
+  <script src="/infographic.js" defer></script>
+  <script src="/trailer.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 10 10-5 10 5-10 5-10-5Zm4 2v5c3 3 9 3 12 0v-5m4-2v6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5m-18 4 9 5 9-5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10l-7-7Zm0 0v7h7m-12 4h8m-8 3h6"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h7m4 0h5M4 17h4m4 0h8"/><circle cx="13" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 3 12 9l6 2-6 2-2 6-2-6-6-2 6-2 2-6Zm9 10 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></symbol>
+    <symbol id="i-profile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="2.5"/><path d="M6.2 18.8a6 6 0 0 1 11.6 0"/></symbol>
+  </svg>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="/dashboard">
+        <span class="brand-mark"><svg class="icon"><use href="#i-cap"/></svg></span>
+        <span>Campus<span class="brand-second">Learning AI</span></span>
+      </a>
+      <nav class="nav" aria-label="Learning modules">
+        <p class="nav-label">Workspace</p>
+        <a class="nav-item" id="dashboard-nav" href="/dashboard"><svg class="icon"><use href="#i-dashboard"/></svg>Dashboard</a>
+        <a class="nav-item current" id="studio-nav" href="/studio" aria-current="page"><svg class="icon"><use href="#i-book"/></svg>Study Studio</a>
+        <a class="nav-item tone-exam" id="exam-nav" href="/exam-predictor"><svg class="icon"><use href="#i-file"/></svg>Exam Paper Predictor</a>
+        <a class="nav-item tone-infographic" id="infographic-nav" href="/infographic"><svg class="icon"><use href="#i-stack"/></svg>Infographic Studio</a>
+        <a class="nav-item tone-trailer" id="trailer-nav" href="/trailer"><svg class="icon"><use href="#i-video"/></svg>Trailer Studio</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-account" id="sidebar-account" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-profile"/></svg>
+          <strong id="account-email"></strong>
+        </div>
+        <a class="account-button" id="sign-in" href="/login">Sign in</a>
+      </div>
+    </aside>
+    <div class="page">
+      <header class="topbar">
+        <strong id="module-title">Study Studio</strong>
+        <div class="topbar-actions">
+          <form id="signed-in" action="/logout" method="post" hidden>
+            <button class="account-button" type="submit">Sign out</button>
+          </form>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+            <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>
+          </button>
+        </div>
+      </header>
+      <main id="dashboard-view" hidden>
+        <section class="hero dashboard-hero" aria-labelledby="dashboard-title">
+          <div class="hero-copy">
+            <h1 id="dashboard-title">Your study<br>dashboard<span>.</span></h1>
+            <p class="hero-description">Pick up where you left off, plan your next exam, or start a new study session.</p>
+          </div>
+          <div class="dashboard-photo" aria-hidden="true"><img src="/campus-study-desk.webp" alt="" width="1774" height="887"></div>
+        </section>
+
+        <section class="panel dashboard-resume" id="dashboard-resume" aria-labelledby="resume-title" hidden>
+          <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
+          <div><h2 id="resume-title">Continue studying</h2><p id="resume-detail"></p></div>
+          <a class="primary" id="resume-link">Resume</a>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="quick-title">
+          <h2 id="quick-title">Quick actions</h2>
+          <div class="quick-actions">
+            <a class="quick-card" href="/studio"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><h3>Summarize notes</h3><p>Get key takeaways and a quiz from class material.</p></a>
+            <a class="quick-card tone-exam" href="/exam-predictor"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><h3>Practice for an exam</h3><p>Build a 100-mark paper from your syllabus.</p></a>
+            <a class="quick-card tone-infographic" href="/infographic"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-stack"/></svg></span><h3>Create an infographic</h3><p>Turn a topic or process into a study visual.</p></a>
+            <a class="quick-card tone-trailer" href="/trailer"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg></span><h3>Make a study trailer</h3><p>Preview a document’s key ideas in a short video.</p></a>
+          </div>
+        </section>
+
+        <div class="dashboard-columns">
+          <section class="panel dashboard-recent" aria-labelledby="recent-title">
+            <div class="panel-heading"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><div><h2 id="recent-title" tabindex="-1">Recent work</h2><p>Pick up a saved study set, paper, image, or video.</p></div></div>
+            <p class="dashboard-empty" id="recent-empty">Loading saved work…</p>
+            <ul class="dashboard-list" id="recent-list" hidden></ul>
+            <p class="status dashboard-status" id="recent-status" role="status"></p>
+          </section>
+          <div class="dashboard-side">
+            <section class="panel" aria-labelledby="planner-title">
+              <div class="panel-heading"><span class="tile mint"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><h2 id="planner-title">Next exam</h2><p>Keep your exam date in sight.</p></div></div>
+              <p class="dashboard-empty" id="planner-guest" hidden>Sign in to save an exam date.</p>
+              <div class="exam-countdown" id="exam-countdown" hidden><strong id="countdown-value"></strong><span id="countdown-details"></span></div>
+              <form class="dashboard-planner" id="dashboard-planner" hidden>
+                <label for="planner-subject">Course or subject</label>
+                <input id="planner-subject" type="text" maxlength="70" placeholder="Optional">
+                <label for="planner-date">Exam date</label>
+                <input id="planner-date" type="date">
+                <div class="dashboard-inline-actions"><button class="primary" type="submit" id="planner-save">Save date</button><button class="secondary" type="button" id="planner-clear" hidden>Clear</button></div>
+              </form>
+              <p class="status dashboard-status" id="planner-status" role="status"></p>
+            </section>
+            <section class="panel" aria-labelledby="scores-title">
+              <div class="panel-heading"><span class="tile dashboard-blue"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><h2 id="scores-title">Latest quiz scores</h2></div></div>
+              <p class="dashboard-empty" id="scores-empty">Loading quiz scores…</p>
+              <ul class="dashboard-list" id="scores-list" hidden></ul>
+            </section>
+          </div>
+        </div>
+        <footer class="main-footer">Campus Learning AI <span>·</span> Study dashboard</footer>
+      </main>
+      <main id="study-view">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><svg class="icon"><use href="#i-spark"/></svg>Study Studio</p>
+            <h1 id="hero-title">From notes to<br>know-how<span>.</span></h1>
+            <p class="hero-description">Upload your course material to pull out the key ideas and build a practice quiz from the same file.</p>
+          </div>
+          <div class="hero-orbit" aria-hidden="true"></div>
+          <img class="hero-art" src="/study-art.png" alt="" aria-hidden="true">
+        </section>
+        <form id="study-form" class="workspace">
+          <section class="panel upload-panel" aria-labelledby="upload-title">
+            <div class="panel-heading">
+              <span class="tile"><svg class="icon"><use href="#i-file"/></svg></span>
+              <div><h2 id="upload-title">Upload material</h2><p>Add lecture notes, a handout, or a reading.</p></div>
+            </div>
+            <div class="dropzone" id="dropzone">
+              <svg class="icon upload-icon"><use href="#i-upload"/></svg>
+              <p>Drag and drop your file here</p>
+              <button class="browse" type="button" id="browse">Browse files</button>
+              <small>PDF, DOCX, TXT, or MD · Up to 10 MB</small>
+            </div>
+            <input type="file" id="file-input" accept=".pdf,.docx,.txt,.md" hidden>
+            <div class="file-row" id="file-row" hidden>
+              <svg class="icon"><use href="#i-file"/></svg><span id="file-name"></span><small id="file-size"></small>
+              <button type="button" id="remove-file" aria-label="Remove selected file"><svg class="icon"><use href="#i-close"/></svg></button>
+            </div>
+            <div class="sample"><span>Just exploring?</span> <button type="button" id="sample">Try sample notes</button></div>
+          </section>
+          <section class="panel settings-panel" aria-labelledby="settings-title">
+            <div class="panel-heading">
+              <span class="tile mint"><svg class="icon"><use href="#i-sliders"/></svg></span>
+              <div><h2 id="settings-title">Study settings</h2><p>Choose how much you want to review.</p></div>
+            </div>
+            <label for="summary-length">Summary length</label>
+            <select id="summary-length"><option value="brief">Quick review</option><option value="standard" selected>Exam review</option><option value="detailed">Detailed exam notes</option></select>
+            <fieldset><legend>Quiz questions</legend>
+              <div class="counts">
+                <label><input type="radio" name="question-count" value="5" checked><span>5</span></label>
+                <label><input type="radio" name="question-count" value="10"><span>10</span></label>
+                <label><input type="radio" name="question-count" value="15"><span>15</span></label>
+              </div>
+            </fieldset>
+            <button class="primary" type="submit" id="generate"><svg class="icon"><use href="#i-spark"/></svg><span>Generate study set</span></button>
+          </section>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </form>
+        <section class="results" id="results" aria-labelledby="results-title" hidden>
+          <div class="results-heading"><div><p class="eyebrow">Your study set</p><h2 id="results-title" tabindex="-1">Results</h2></div><div class="dashboard-inline-actions"><p id="result-file"></p><button class="secondary" type="button" id="save-study" hidden>Save to dashboard</button></div></div>
+          <p class="status dashboard-status" role="status" id="save-study-status"></p>
+          <section class="panel result-panel" aria-labelledby="summary-title">
+            <div class="panel-heading"><span class="tile"><svg class="icon"><use href="#i-file"/></svg></span><div><h3 id="summary-title">Summary</h3></div></div>
+            <div class="summary-overview">
+              <h4>Overview</h4>
+              <p id="summary-overview"></p>
+            </div>
+            <div class="summary-takeaways" id="summary-takeaways" hidden>
+              <h4>Key takeaways</h4>
+              <ul id="summary-output" class="summary-list"></ul>
+            </div>
+            <section class="summary-extra" id="glossary" aria-labelledby="glossary-title" hidden>
+              <h4 id="glossary-title">Key terms and definitions</h4>
+              <dl id="glossary-output" class="glossary-list"></dl>
+            </section>
+            <section class="summary-extra" id="recall" aria-labelledby="recall-title" hidden>
+              <h4 id="recall-title">Quick recall</h4>
+              <p>Try answering before revealing the answer.</p>
+              <div id="recall-output" class="recall-list"></div>
+            </section>
+          </section>
+          <section class="panel result-panel" aria-labelledby="quiz-title">
+            <div class="panel-heading"><span class="tile mint"><svg class="icon"><use href="#i-check"/></svg></span><div><h3 id="quiz-title">Practice quiz</h3><p id="quiz-description">Complete each sentence from your notes.</p></div></div>
+            <form id="quiz-form" hidden><div id="quiz-output"></div>
+              <div class="quiz-actions"><button type="submit" class="primary" id="grade">Check answers</button><button type="button" class="secondary" id="retry" hidden>Try again</button><p role="status" id="score"></p></div>
+            </form>
+          </section>
+        </section>
+        <footer class="main-footer">Campus Learning AI <span>·</span> Study Studio</footer>
+      </main>
+      <main id="exam-view" class="tone-exam" hidden>
+        <section class="hero exam-hero" aria-labelledby="exam-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><svg class="icon"><use href="#i-file"/></svg>Exam Paper Predictor</p>
+            <h1 id="exam-title">End-semester practice paper<span>.</span></h1>
+            <p class="hero-description">Turn your syllabus into a 100-mark paper with two question pairs per chapter.</p>
+          </div>
+          <div class="hero-orbit" aria-hidden="true"></div>
+          <img class="hero-art" src="/study-art.png" alt="" aria-hidden="true">
+        </section>
+        <div class="exam-setup">
+          <form id="exam-form" class="panel syllabus-form" aria-labelledby="syllabus-title">
+            <div class="panel-heading">
+              <span class="tile"><svg class="icon"><use href="#i-file"/></svg></span>
+              <div><h2 id="syllabus-title">Add your syllabus</h2><p>Paste the outline or upload a file.</p></div>
+            </div>
+            <label for="syllabus-text">Syllabus text</label>
+            <textarea id="syllabus-text" rows="8" aria-describedby="syllabus-hint" placeholder="Unit 1: Arrays and linked lists&#10;Array operations, singly linked lists, doubly linked lists&#10;&#10;Unit 2: Stacks and queues&#10;Stack operations, queues, circular queues"></textarea>
+            <p class="syllabus-hint" id="syllabus-hint">Start each chapter with a heading such as “Unit 1” or “Chapter 1”.</p>
+            <div class="syllabus-file-row">
+              <div>
+                <label for="syllabus-file">Or upload a syllabus</label>
+                <input id="syllabus-file" type="file" accept=".pdf,.docx,.txt,.md" aria-describedby="syllabus-file-hint">
+                <p id="syllabus-file-hint" class="syllabus-hint">PDF, DOCX, TXT, or MD · Up to 10 MB</p>
+              </div>
+              <button class="secondary" type="button" id="clear-syllabus" hidden>Clear file</button>
+            </div>
+            <div class="exam-actions">
+              <button class="primary" type="submit" id="generate-exam"><svg class="icon"><use href="#i-spark"/></svg><span>Generate paper</span></button>
+              <button class="secondary" type="button" id="sample-syllabus">Use sample syllabus</button>
+            </div>
+            <p id="exam-status" class="status" role="status" aria-live="polite"></p>
+          </form>
+          <aside class="panel exam-pattern" aria-labelledby="pattern-title">
+            <div class="panel-heading">
+              <span class="tile mint"><svg class="icon"><use href="#i-check"/></svg></span>
+              <div><h2 id="pattern-title">Paper pattern</h2><p>One pair per chapter</p></div>
+            </div>
+            <div class="pattern-pair"><strong>Option A</strong><span>First two questions</span></div>
+            <div class="paper-or">OR</div>
+            <div class="pattern-pair"><strong>Option B</strong><span>Last two questions</span></div>
+            <p class="pattern-note">Both options carry the same marks. The selected pairs across all chapters add up to 100.</p>
+          </aside>
+        </div>
+        <section class="panel exam-results" id="exam-results" aria-labelledby="paper-title" hidden>
+          <div class="paper-heading">
+            <div><p class="eyebrow">Practice paper</p><h2 id="paper-title" tabindex="-1">End-semester question paper</h2></div>
+            <div class="paper-actions">
+              <strong id="paper-marks"></strong>
+              <button class="secondary" id="download-paper" type="button">Download PDF</button>
+              <button class="secondary" id="save-exam" type="button" hidden>Save to dashboard</button>
+            </div>
+          </div>
+          <p id="download-status" class="status paper-download-status" role="status"></p>
+          <p class="status dashboard-status" role="status" id="save-exam-status"></p>
+          <p class="paper-instructions">For every chapter, answer both questions in Option A or both questions in Option B.</p>
+          <div id="paper-chapters"></div>
+        </section>
+        <footer class="main-footer">Campus Learning AI <span>·</span> Exam Paper Predictor</footer>
+      </main>
+      <main id="infographic-view" class="tone-infographic" hidden>
+        <section class="hero infographic-hero" aria-labelledby="infographic-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><svg class="icon"><use href="#i-stack"/></svg>Infographic Studio</p>
+            <h1 id="infographic-title">Visual study notes<span>.</span></h1>
+            <p class="hero-description">Turn a topic, steps, or key facts into a study infographic you can save as a PNG.</p>
+          </div>
+          <div class="hero-orbit" aria-hidden="true"></div>
+          <img class="hero-art" src="/study-art.png" alt="" aria-hidden="true">
+        </section>
+        <div class="infographic-workspace">
+          <form class="panel infographic-form" id="infographic-form" aria-labelledby="prompt-title">
+            <div class="panel-heading">
+              <span class="tile"><svg class="icon"><use href="#i-spark"/></svg></span>
+              <div><h2 id="prompt-title">Describe your infographic</h2><p>Choose the topic, layout, and details to show.</p></div>
+            </div>
+            <label for="infographic-prompt">Prompt</label>
+            <textarea id="infographic-prompt" rows="8" maxlength="4000" placeholder="Create a blue process infographic about the water cycle with four steps." required aria-describedby="infographic-prompt-hint"></textarea>
+            <p class="syllabus-hint" id="infographic-prompt-hint">For exact wording, add one fact or step per line beneath your topic.</p>
+            <label class="draft-choice"><input type="checkbox" id="infographic-draft" aria-describedby="infographic-draft-hint"> Draft content with AI for a topic-only prompt</label>
+            <p class="syllabus-hint" id="infographic-draft-hint">Sends a topic-only prompt to Gemini when configured, or to OpenAI when only an OpenAI key is set.</p>
+            <div class="exam-actions">
+              <button class="primary" type="submit" id="generate-infographic"><svg class="icon"><use href="#i-spark"/></svg><span>Generate infographic</span></button>
+              <button class="secondary" type="button" id="sample-infographic">Use example</button>
+            </div>
+            <p id="infographic-status" class="status" role="status" aria-live="polite"></p>
+          </form>
+          <section class="panel infographic-preview" aria-labelledby="infographic-preview-title">
+            <div class="infographic-preview-heading">
+              <div class="panel-heading">
+                <span class="tile mint"><svg class="icon"><use href="#i-stack"/></svg></span>
+                <div><h2 id="infographic-preview-title" tabindex="-1">Preview</h2><p id="infographic-result-title" hidden></p></div>
+              </div>
+              <div class="dashboard-inline-actions"><a class="account-button" id="download-infographic" download="study-infographic.png" hidden>Download PNG</a><button class="secondary" type="button" id="save-infographic" hidden>Save to dashboard</button></div>
+            </div>
+            <p class="status dashboard-status" role="status" id="save-infographic-status"></p>
+            <p class="infographic-empty" id="infographic-empty">Your infographic will appear here.</p>
+            <div class="infographic-canvas" id="infographic-canvas" hidden>
+              <img id="infographic-image" alt="">
+            </div>
+            <details class="recall-card infographic-transcript" id="infographic-transcript" hidden>
+              <summary>Read the text version</summary>
+              <ul id="infographic-text"></ul>
+            </details>
+          </section>
+        </div>
+        <footer class="main-footer">Campus Learning AI <span>·</span> Infographic Studio</footer>
+      </main>
+      <main id="trailer-view" class="tone-trailer" hidden>
+        <section class="hero infographic-hero" aria-labelledby="trailer-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><svg class="icon"><use href="#i-video"/></svg>Trailer Studio</p>
+            <h1 id="trailer-title">Your notes in motion<span>.</span></h1>
+            <p class="hero-description">Upload a document to turn its key ideas into a short video with animated scenes, captions, and audio.</p>
+          </div>
+          <div class="hero-orbit" aria-hidden="true"></div>
+          <img class="hero-art" src="/study-art.png" alt="" aria-hidden="true">
+        </section>
+        <div class="infographic-workspace">
+          <form class="panel trailer-form" id="trailer-form" aria-labelledby="trailer-upload-title">
+            <div class="panel-heading">
+              <span class="tile"><svg class="icon"><use href="#i-file"/></svg></span>
+              <div><h2 id="trailer-upload-title">Add a source document</h2><p>Use lecture notes, a chapter, or a handout.</p></div>
+            </div>
+            <div class="dropzone" id="trailer-dropzone">
+              <svg class="icon upload-icon" aria-hidden="true"><use href="#i-upload"/></svg>
+              <p>Drag and drop your file here</p>
+              <button class="browse" id="trailer-browse" type="button">Browse files</button>
+              <small id="trailer-formats">PDF, DOCX, TXT, or MD · Up to 10 MB</small>
+            </div>
+            <input id="trailer-file" type="file" accept=".pdf,.docx,.txt,.md" aria-label="Source document" aria-describedby="trailer-formats" hidden>
+            <div class="file-row" id="trailer-file-row" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+              <span id="trailer-file-name"></span>
+              <button type="button" id="trailer-remove" aria-label="Remove source file"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+            </div>
+            <div class="exam-actions">
+              <button class="primary" type="submit" id="generate-trailer"><svg class="icon"><use href="#i-spark"/></svg><span>Generate trailer</span></button>
+              <button class="secondary" type="button" id="sample-trailer">Use sample notes</button>
+            </div>
+            <p id="trailer-status" class="status" role="status" aria-live="polite"></p>
+          </form>
+          <section class="panel" aria-labelledby="trailer-preview-title">
+            <div class="infographic-preview-heading">
+              <div class="panel-heading">
+                <span class="tile mint"><svg class="icon"><use href="#i-video"/></svg></span>
+                <div><h2 id="trailer-preview-title" tabindex="-1">Trailer preview</h2><p id="trailer-result-name" hidden></p></div>
+              </div>
+              <div class="dashboard-inline-actions"><a class="account-button" id="download-trailer" download="study-trailer.mp4" hidden>Download MP4</a><button class="secondary" type="button" id="save-trailer" hidden>Save to dashboard</button></div>
+            </div>
+            <p class="status dashboard-status" role="status" id="save-trailer-status"></p>
+            <div class="infographic-empty trailer-empty" id="trailer-empty"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><p>Your video will appear here.</p></div>
+            <video class="trailer-player" id="trailer-player" controls playsinline preload="auto" aria-label="Generated study trailer" hidden></video>
+            <p class="syllabus-hint" id="trailer-audio" hidden></p>
+          </section>
+        </div>
+        <footer class="main-footer">Campus Learning AI <span>·</span> Trailer Studio</footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+Data Structures — End-Semester Syllabus
+
+Unit 1: Arrays and Linked Lists
+Array representation, array insertion and deletion, singly linked lists, doubly linked lists, circular linked lists.
+
+Unit 2: Stacks and Queues
+Stack operations, infix to postfix conversion, postfix expression evaluation, circular queues, priority queues.
+
+Unit 3: Trees
+Binary search trees, preorder and inorder traversal, AVL tree rotations, heaps, applications of binary trees.
+
+Unit 4: Graphs
+Adjacency matrices and adjacency lists, breadth-first search, depth-first search, Dijkstra's algorithm, minimum spanning trees.
+
+Unit 5: Sorting and Searching
+Binary search, insertion sort, merge sort, quicksort, time complexity and space complexity.
