@@ -1,5 +1,3 @@
-"""Local accounts and browser sessions for Campus Learning AI."""
-
 import hashlib
 import hmac
 import re
