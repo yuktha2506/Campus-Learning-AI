@@ -18,7 +18,6 @@ MUTED = colors.HexColor("#595770")
 TINT = colors.HexColor("#f0ebfb")
 DASHES = str.maketrans("\u2010\u2011\u2012\u2013\u2014", "-----")
 
-
 def register_fonts():
     windows = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
     dejavu = Path("/usr/share/fonts/truetype/dejavu")
