@@ -1,5 +1,3 @@
-"""Build a 100-mark practice paper from a chapter-based syllabus."""
-
 import re
 from dataclasses import dataclass
 
