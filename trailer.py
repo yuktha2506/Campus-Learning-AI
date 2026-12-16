@@ -1,5 +1,3 @@
-"""Build source-grounded study trailers and encode them as MP4 videos."""
-
 import base64
 import json
 import math
