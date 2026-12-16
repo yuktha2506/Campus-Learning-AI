@@ -1,5 +1,3 @@
-"""Run Campus Learning AI on the local machine."""
-
 import argparse
 import html
 import json
