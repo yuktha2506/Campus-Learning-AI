@@ -41,13 +41,11 @@ async function updateAccountMenu(refresh = false) {
   find("#sidebar-account").hidden = !email;
   const accountEmail = find("#account-email");
   accountEmail.textContent = email || "";
-  accountEmail.title = email || "";
-}
+  accountEmail.title = email || "";}
 
 updateAccountMenu();
 window.addEventListener("pageshow", (event) => {
-  if (event.persisted) updateAccountMenu(true);
-});
+  if (event.persisted) updateAccountMenu(true);});
 
 function element(tag, content, className) {
   const node = document.createElement(tag);
