@@ -1,5 +1,3 @@
-"""Extract study material and build a source-grounded summary and quiz."""
-
 import io
 import math
 import random
