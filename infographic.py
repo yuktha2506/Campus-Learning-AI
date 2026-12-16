@@ -6,9 +6,7 @@ import re
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
-
 from PIL import Image, ImageDraw, ImageFont
-
 from study import StudyError
 
 MAX_PROMPT = 4000
