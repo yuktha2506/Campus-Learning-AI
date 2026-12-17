@@ -15,8 +15,7 @@ if (window.location.pathname === "/exam-predictor") {
 
   function examNotice(message, error = false) {
     notice.textContent = message;
-    notice.classList.toggle("error", error);
-  }
+    notice.classList.toggle("error", error);}
 
   function updateSyllabusInputs() {
     clear.hidden = !upload.files.length;
