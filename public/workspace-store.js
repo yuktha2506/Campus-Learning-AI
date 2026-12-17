@@ -9,8 +9,7 @@ const workspace = (() => {
         return (await response.json()).email || null;
       }).catch(() => null);
     }
-    return accountRequest;
-  }
+    return accountRequest;}
 
   function database() {
     if (!databaseRequest) {
