@@ -6,7 +6,7 @@ try {
   const savedTheme = localStorage.getItem(themeKey);
   if (savedTheme === "light" || savedTheme === "dark") themeRoot.dataset.theme = savedTheme;
 } catch {
-  // The system theme still applies when browser storage is unavailable.
+  
 }
 
 document.addEventListener("DOMContentLoaded", () => {
