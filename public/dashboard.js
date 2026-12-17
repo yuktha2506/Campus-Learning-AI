@@ -18,8 +18,7 @@ if (location.pathname === "/dashboard") {
   function setMessage(selector, message, error = false) {
     const node = find(selector);
     node.textContent = message;
-    node.classList.toggle("error", error);
-  }
+    node.classList.toggle("error", error);}
 
   function workUrl(entry) {
     return `${modules[entry.kind].path}?${new URLSearchParams({ saved: entry.id })}`;
@@ -59,8 +58,7 @@ if (location.pathname === "/dashboard") {
       });
       actions.append(open, remove);
       row.append(details, actions);
-      return row;
-    }));
+      return row;}));
 
     const unfinished = entries.find((entry) => entry.kind === "study" && !entry.data.progress?.graded
       && entry.data.progress?.answers.some((answer) => answer.trim()));
