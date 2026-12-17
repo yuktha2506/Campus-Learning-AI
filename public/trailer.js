@@ -18,8 +18,7 @@ if (window.location.pathname === "/trailer") {
 
   function trailerNotice(message = "", isError = false) {
     notice.textContent = message;
-    notice.classList.toggle("error", isError);
-  }
+    notice.classList.toggle("error", isError);}
 
   function selectFile(selected) {
     selectionVersion += 1;
