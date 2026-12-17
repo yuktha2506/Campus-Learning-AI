@@ -80,7 +80,7 @@ if (window.location.pathname === "/infographic") {
     } finally {
       button.disabled = false;
     }
-  });
+});
 
   workspace.restore("infographic").then((entry) => {
     if (entry) showInfographic(entry.data, entry.id);
