@@ -30,8 +30,8 @@
   font-family: "Segoe UI", system-ui, sans-serif;
   color: var(--ink);
   background: var(--surface);
-  scroll-padding-top: 82px;
-}
+  scroll-padding-top: 82px;}
+
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 .tone-exam {
@@ -41,6 +41,7 @@
   --hero-start: light-dark(#ecfaf3, #1e322f);
   --hero-end: light-dark(#d3eee0, #2d4a45);
 }
+
 .tone-infographic {
   --module-ink: var(--peach);
   --module-tint: var(--peach-tint);
